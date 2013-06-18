@@ -2,15 +2,11 @@
 * _19\.11.2012 Added information about correct selection of winscard.dll on Windows 7 64-bit platform (must take c:\\Windows\\SysWOW64\\winscard.dll (32bit) not c:\\Windows\\winscard.dll (64bit))_
 * _24\.1.2012 Added missing status.h and globals.h to source files (thx Alessandro Rabbini)_
 **You may be also interested in:**
-* [JavaCard algorithms testing tool][7]
-* [SHA-512bit and AES software reimplementation][8]
+* JavaCard algorithms testing tool
+* SHA-512bit and AES software reimplementation
 
 ## PC/SC APDU inspection and manipulation tool (APDUPlay)
- The project _APDUPlay_ is based on [ApduView tool][9] which allows you to log communication realized via PC/SC interface (winscard.dll library). If you are interested only in log of transmitted data, you can readily use APDUView project (although APDYPlay project provides information about communication in more structured way more suitable for later post processing and add some additional information). <br /><br /> Note: The APDUPlay tool is available for download including source codes, yet documentation still lack a bit behind :(. Still, it was requested several times and I hope it will be useful. <br /><br />
-### How to use it?
-**1\. Copy Winscard.dll from your system folder (see note below to select correct version) to folder with target application and rename it to original.dll**<br />**2\. Copy Winscard.dll from APDUPlay project to folder with target application (see download below)**<br />**3\. Run application and inspect resulting files winscard\_log.txt and winscard\_rules\_log.txt**<br />**4\. (Optional) Change configuration file winscard\_rules.txt to modify default behaviour (see below)**<br /><br /><br /> APDUPlay project provides winscard.dll library that is stub used instead of original winscard.dll provided by Microsoft. For correct usage, you need to find Microsoft's library and copy it to folder with application you are trying to control with APDUPlay. <br /> If you are using Windows XP or Windows 7 32bit, you can find it at c:\\Windows\\winscard.dll<br /> If you are using Windows 7 64bit, you can find it at c:\\Windows\\SysWOW64\\winscard.dll<br /> NOTE: If you will use (wrongly) 64bit version of library winscard.dll, it will fail with "The procedure entry point original.g\_rgSCardT1Pci could not be located in the dynamic link library WinSCard.dll." <br /><br /> Please send me any comments or found bugs to the mail written at the footer of this page. I take no responsibility for usage of this software.
-
-Download binaries here : [ APDUPlay\_bin.zip][10].<br />
+The project _APDUPlay_ is based on [ApduView tool][9] which allows you to log communication realized via PC/SC interface (winscard.dll library). If you are interested only in log of transmitted data, you can readily use APDUView project (although APDYPlay project provides information about communication in more structured way more suitable for later post processing and add some additional information). 
 
 The APDUPlay project is providing following functionality:
 * Log content and additional information about exchanged PC/SC communication
@@ -18,6 +14,15 @@ The APDUPlay project is providing following functionality:
 * Redirect communication via socket to other device/computer
 * Reorder list of smart card readers detected in a system
 * Visualize captured data in structured way by GraphViz
+
+Note: The APDUPlay tool is available for download including source codes, yet documentation still lack a bit behind :(. Still, it was requested several times and I hope it will be useful. <br /><br />
+
+### How to use it?
+**1\. Copy Winscard.dll from your system folder (see note below to select correct version) to folder with target application and rename it to original.dll**<br />**2\. Copy Winscard.dll from APDUPlay project to folder with target application (see download below)**<br />**3\. Run application and inspect resulting files winscard\_log.txt and winscard\_rules\_log.txt**<br />**4\. (Optional) Change configuration file winscard\_rules.txt to modify default behaviour (see below)**<br /><br /><br /> APDUPlay project provides winscard.dll library that is stub used instead of original winscard.dll provided by Microsoft. For correct usage, you need to find Microsoft's library and copy it to folder with application you are trying to control with APDUPlay. <br /> If you are using Windows XP or Windows 7 32bit, you can find it at c:\\Windows\\winscard.dll<br /> If you are using Windows 7 64bit, you can find it at c:\\Windows\\SysWOW64\\winscard.dll<br /> NOTE: If you will use (wrongly) 64bit version of library winscard.dll, it will fail with "The procedure entry point original.g\_rgSCardT1Pci could not be located in the dynamic link library WinSCard.dll." <br /><br /> Please send me any comments or found bugs to the mail written at the footer of this page. I take no responsibility for usage of this software.
+
+Download binaries here : [ APDUPlay\_bin.zip][10].<br />
+
+
 
 
 ### Log content and additional information about exchanged PC/SC communication
