@@ -21,7 +21,12 @@ The APDUPlay project is providing following functionality:
 
 
 ### Log content and additional information about exchanged PC/SC communication
-APDUPlay tool can be used to log information about transmitted APDU commands between reader and smart card. Most applications in the system access the reader and smart card via PC/SC interface, which is realized by SCardxxx function in Windows API. These functions are available in winscard.dll library. The logging is based on an interception of PC/SC API calls by inserting fake winscard.dll library into system (usually into working directory of target application) and redirecting this call to original winscard.dll library. The original library should be renamed to original.dll a positioned in same directory as fake library is. Application will load fake winscard.dll which in turn load original.dll library. Having control over fake library, one can log, modify and otherwise control communication between smart card and reader.<br />**WARNING: all data including possible keys, PINs or other sensitive data will be logged to file!**<br /><br />**Usage:** Copy fake winscard.dll and original library (renamed to original.dll) into actual directory of application you are targeting. Set key LOG\_EXCHANGED\_APDU=1 in file winscard\_rules.txt to enable APDU logging. Resulting log will be written into winscard\_log.txt file.<br />**Usage:** Set key LOG\_FUNCTIONS\_CALLS=1 in file winscard\_rules.txt to enable PC/SC function calls logging. Resulting log will be written into winscard\_rules\_log.txt file. <br /><br />**Example:** LOG\_EXCHANGED\_APDU = 1. The following output will be produced for GnuPG gpg --card-edit command (edited for length):
+APDUPlay tool can be used to log information about transmitted APDU commands between reader and smart card. Most applications in the system access the reader and smart card via PC/SC interface, which is realized by SCardxxx function in Windows API. These functions are available in winscard.dll library. The logging is based on an interception of PC/SC API calls by inserting fake winscard.dll library into system (usually into working directory of target application) and redirecting this call to original winscard.dll library. The original library should be renamed to original.dll a positioned in same directory as fake library is. Application will load fake winscard.dll which in turn load original.dll library. Having control over fake library, one can log, modify and otherwise control communication between smart card and reader.<br />**WARNING: all data including possible keys, PINs or other sensitive data will be logged to file!**
+
+<br /><br />**Usage:** Copy fake winscard.dll and original library (renamed to original.dll) into actual directory of application you are targeting. Set key LOG\_EXCHANGED\_APDU=1 in file winscard\_rules.txt to enable APDU logging. Resulting log will be written into winscard\_log.txt file.<br />
+**Usage:** Set key LOG\_FUNCTIONS\_CALLS=1 in file winscard\_rules.txt to enable PC/SC function calls logging. Resulting log will be written into winscard\_rules\_log.txt file. <br /><br />
+**Example:** LOG\_EXCHANGED\_APDU = 1. The following output will be produced for GnuPG gpg --card-edit command (edited for length):
+<code>
 [begin]
 SCardTransmit (handle 0xEA010000)#
 apduCounter:0#
@@ -45,9 +50,11 @@ responseTime:15#
 SCardTransmit result:0x0#
 received:01 20 20 20 03 03 03 90 00
 [end]
+</code>
  **Example:** LOG\_FUNCTIONS\_CALLS = 1. The following output will be produced:
 #########################################
 Rules file found: some\_path\\winscard\_rules.txt
+<code>
 SCardEstablishContext() called
 -> hContext:0xcd010000
 SCardListReadersA called
@@ -64,6 +71,8 @@ responseTimeLibrary:16#
 ...............................................
 ...
 SCardReleaseContext(hContext:0xcd010000) called
+</code>
+
 ### Manipulate communication in real time
  Modified library allows to selectively modifying data exchanged between card and reader based on predefined data pattern. Bytes in APDU header or data section may be changed, whole APDU can be blocked or replaced with completely new or additional communication can be inserted.<br /> Potential usage might be to test if application is robust against replay, selective forwarding or data modification attacks etc.<br /><br /> Following manipulations are currently supported:
 * Modify part of APDU packet if original packet matches specified mask
