@@ -107,9 +107,8 @@ APDUPlay tool can be used to log information about transmitted APDU commands bet
        but application is monitoring expected computational time, therefore quick forget response would be detected.
      USAGE= if true (1), this rule will be used, if false (0) it will be skipped. Used as switch to quickly turn RULE on or off without inserting/removing rule description from the script file
 
+**Example:**<br />
 
-
- **Example:**<br />
     [RULE4] # rule number 4
     MATCH1=in=1;t=0;cla=00;ins=a4;# match is on apdu from reader to smart card (in=1), actual apdu (t=0), cla == 0x00, ins == 0xa4 (any SELECT command)
     ACTION=in=0;data0=90 00;le=02; # replace response apdu by status OK 90 00 with 2 bytes length (le=2) (reader will thought that smart card application was successfully selected)
@@ -118,9 +117,12 @@ APDUPlay tool can be used to log information about transmitted APDU commands bet
     USAGE=1 # this rule is active (default)
 
 ### Redirect communication via socket to other device/computer
- The tool allows you to redirect communication via socket to other device/computer. This is a quite special feature and you will probably don't need it. You may be interested to use this feature if you like to redirect the PC/SC traffic to other computer. We are working with power analysis device to monitor power consumption of smart card so usual redirect was to our measurement device where smart card was actually inserted in - not the computer with application using the smart card. <br /><br />**Usage:** set keys in REDIRECT, IP and PORT in section [SCSAT04] of file winscard\_rules\_scsat04.txt. REDIRECT=1 enables the redirection, IP=192.168.1.90 specifies the redirection target device and PORT=4001 specifies the socket port where target device is listening. <br />
+ The tool allows you to redirect communication via socket to other device/computer. This is a quite special feature and you will probably don't need it. You may be interested to use this feature if you like to redirect the PC/SC traffic to other computer. We are working with power analysis device to monitor power consumption of smart card so usual redirect was to our measurement device where smart card was actually inserted in - not the computer with application using the smart card. <br /><br />
+
+**Usage:** set keys in REDIRECT, IP and PORT in section [SCSAT04] of file winscard\_rules\_scsat04.txt. REDIRECT=1 enables the redirection, IP=192.168.1.90 specifies the redirection target device and PORT=4001 specifies the socket port where target device is listening. <br />
 
 **Example:**<br /> 
+    
     [SCSAT04]<br /> REDIRECT=1<br /> IP=192.168.1.90<br /> PORT=4001<br />
 
 ### Reorder list of detected smart card readers in system
@@ -129,13 +131,16 @@ The APDUPlay tool can reorder the list of readers detected in system as given by
 **Usage:** set key READER\_ORDERED\_FIRST in file winscard\_rules.txt to the exact name of the reader you like to have ordered first. <br />
 
 **Example:** 
+
     READER\_ORDERED\_FIRST = Schlumberger e-gate 0
 
 ### Visualization of captured data in structured way by GraphViz
  APDU data captured by the tool can be visualized to provide better overview of more complex interactions. For visualizing, GraphViz package is used.
 1. Copy fake winscard.dll and renamed original.dll to directory with target application.
 2. Run application and create suitable SC traffic. Backup resulting file winscard.txt (will be modified in step 3)
-3. Run your favorite software for regular expressions (e.g., PowerGREP, here load winscard\_graph\_all.pga) and apply following rules:SEARCH:
+3. Run your favorite software for regular expressions (e.g., PowerGREP) and apply following rules:
+
+SEARCH:
 received:(61.[0-9A-Z]\[0-9A-Z])#
 ([a-zA-Z0-9: ()#
 ]\*?)received:
