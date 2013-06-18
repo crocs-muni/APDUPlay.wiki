@@ -136,64 +136,7 @@ The APDUPlay tool can reorder the list of readers detected in system as given by
     READER\_ORDERED\_FIRST = Schlumberger e-gate 0
 
 ### Visualization of captured data in structured way by GraphViz
- APDU data captured by the tool can be visualized to provide better overview of more complex interactions. For visualizing, GraphViz package is used.
 
-1. Copy fake winscard.dll and renamed original.dll to directory with target application.
+TBD
 
-2. Run application and create suitable SC traffic. Backup resulting file winscard.txt (will be modified in step 3)
-
-3. Run your favorite software for regular expressions (e.g., PowerGREP) and apply following rules:
-
-SEARCH:
-
-    received:(61.[0-9A-Z]\[0-9A-Z])#
-    ([a-zA-Z0-9: ()#
-    ]\*?)received:
-
-REPLACE:
-
-    received:
-
-SEARCH:
-
-    (SCardTransmit.\*?#)
-
-REPLACE:
-
-SEARCH:
-
-    apduCounter:(.\*?)#
-    transmitted:([0-9A-Z]\[0-9A-Z] [0-9A-Z]\[0-9A-Z] [0-9A-Z]\[0-9A-Z] [0-9A-Z]\[0-9A-Z]) (.\*?)#
-    responseTime:(.\*?)#
-    received:(.\*?)#
-
-REPLACE:
-
-    "\\2" -> "\\3" [label="[ac=\\1]"];
-    "\\3" -> "\\5" [label="[ac=\\1, time=\\4]"];
-
-SEARCH:
-
-    \\[begin\\]
-
-REPLACE:
-
-    digraph winscard \{
-    	rankdir=LR;
-    	size="6,6";
-    	node [color=lightblue2, style=filled];
-
-SEARCH:
-
-    \\[end\\]
-
-REPLACE:
-
-    \}
-
-4. Install Graphviz software package (free from <http://www.graphviz.org/Download.php>)
-
-5. Run GVEdit GUI application (originally 'dot') from Graphviz suite, browse for input file winscard.txt (modified version as described above), set output file (image name), set output file type (e.g., PNG). Increase resolution of resulting image (graph[resolution="1000"]). Run conversion using 'Do layout'.
-
-6. Study resulting image :). APDU header will be in ellipses in first column. APDUIN data will be in second column and whole APDUOUT response in third. Connections are labeled with apdu ordinary number, starting from 0. Some ordinary numbers may be missing, most notably due to discard of response data request apdu). Note, that if same APDU data are used multiple times, more than one connection will point to second column.
-<br /><br />**Please, report any bugs or suggestions to my mail (see footer of the page). Thank you!**<br 
+**Please, report any bugs or suggestions to my mail (see footer of the page). Thank you!**
