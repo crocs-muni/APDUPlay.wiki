@@ -1,6 +1,7 @@
 **Last update: 19.11.2012**
 * _19\.11.2012 Added information about correct selection of winscard.dll on Windows 7 64-bit platform (must take c:\\Windows\\SysWOW64\\winscard.dll (32bit) not c:\\Windows\\winscard.dll (64bit))_
 * _24\.1.2012 Added missing status.h and globals.h to source files (thx Alessandro Rabbini)_
+
 **You may be also interested in:**
 * JavaCard algorithms testing tool
 * SHA-512bit and AES software reimplementation
@@ -15,7 +16,7 @@ The APDUPlay project is providing following functionality:
 * Reorder list of smart card readers detected in a system
 * Visualize captured data in structured way by GraphViz
 
-Note: The APDUPlay tool is available for download including source codes, yet documentation still lack a bit behind :(. Still, it was requested several times and I hope it will be useful. <br /><br />
+Note: The APDUPlay tool is available for download including source codes, yet documentation still lack a bit behind :(. Still, it was requested several times and I hope it will be useful. <br />
 
 ### How to use it?
 **1\. Copy Winscard.dll from your system folder (see note below to select correct version) to folder with target application and rename it to original.dll**<br />**2\. Copy Winscard.dll from APDUPlay project to folder with target application (see download below)**<br />**3\. Run application and inspect resulting files winscard\_log.txt and winscard\_rules\_log.txt**<br />**4\. (Optional) Change configuration file winscard\_rules.txt to modify default behaviour (see below)**<br /><br /><br /> APDUPlay project provides winscard.dll library that is stub used instead of original winscard.dll provided by Microsoft. For correct usage, you need to find Microsoft's library and copy it to folder with application you are trying to control with APDUPlay. <br /> If you are using Windows XP or Windows 7 32bit, you can find it at c:\\Windows\\winscard.dll<br /> If you are using Windows 7 64bit, you can find it at c:\\Windows\\SysWOW64\\winscard.dll<br /> NOTE: If you will use (wrongly) 64bit version of library winscard.dll, it will fail with "The procedure entry point original.g\_rgSCardT1Pci could not be located in the dynamic link library WinSCard.dll." <br /><br /> Please send me any comments or found bugs to the mail written at the footer of this page. 
@@ -25,7 +26,7 @@ Download binaries here : [ APDUPlay\_bin.zip][10].<br />
 ### Log content and additional information about exchanged PC/SC communication
 APDUPlay tool can be used to log information about transmitted APDU commands between reader and smart card. Most applications in the system access the reader and smart card via PC/SC interface, which is realized by SCardxxx function in Windows API. These functions are available in winscard.dll library. The logging is based on an interception of PC/SC API calls by inserting fake winscard.dll library into system (usually into working directory of target application) and redirecting this call to original winscard.dll library. The original library should be renamed to original.dll a positioned in same directory as fake library is. Application will load fake winscard.dll which in turn load original.dll library. Having control over fake library, one can log, modify and otherwise control communication between smart card and reader.<br />**WARNING: all data including possible keys, PINs or other sensitive data will be logged to file!**
 
-<br /><br />**Usage:** Copy fake winscard.dll and original library (renamed to original.dll) into actual directory of application you are targeting. Set key LOG\_EXCHANGED\_APDU=1 in file winscard\_rules.txt to enable APDU logging. Resulting log will be written into winscard\_log.txt file.<br />
+**Usage:** Copy fake winscard.dll and original library (renamed to original.dll) into actual directory of application you are targeting. Set key LOG\_EXCHANGED\_APDU=1 in file winscard\_rules.txt to enable APDU logging. Resulting log will be written into winscard\_log.txt file.<br />
 **Usage:** Set key LOG\_FUNCTIONS\_CALLS=1 in file winscard\_rules.txt to enable PC/SC function calls logging. Resulting log will be written into winscard\_rules\_log.txt file. <br /><br />
 **Example:** LOG\_EXCHANGED\_APDU = 1. The following output will be produced for GnuPG gpg --card-edit command (edited for length):
 
@@ -82,7 +83,7 @@ APDUPlay tool can be used to log information about transmitted APDU commands bet
 * Insert additional commands into communication between reader and smart card
 * Insert additional delay to communication before currently transmitted packet is delivered
 * Do any of previous actions with pattern matching based also on multiple previous packets transmitted in past communication
-<br /><br />
+
 
 **Usage:** set key MODIFY\_APDU\_BY\_RULES= to enable/disable packet real-time modification. Create one or more [RULExxx] sections with description of modification(s).<br />
 
@@ -117,7 +118,7 @@ APDUPlay tool can be used to log information about transmitted APDU commands bet
     USAGE=1 # this rule is active (default)
 
 ### Redirect communication via socket to other device/computer
- The tool allows you to redirect communication via socket to other device/computer. This is a quite special feature and you will probably don't need it. You may be interested to use this feature if you like to redirect the PC/SC traffic to other computer. We are working with power analysis device to monitor power consumption of smart card so usual redirect was to our measurement device where smart card was actually inserted in - not the computer with application using the smart card. <br /><br />
+ The tool allows you to redirect communication via socket to other device/computer. This is a quite special feature and you will probably don't need it. You may be interested to use this feature if you like to redirect the PC/SC traffic to other computer. We are working with power analysis device to monitor power consumption of smart card so usual redirect was to our measurement device where smart card was actually inserted in - not the computer with application using the smart card. <br />
 
 **Usage:** set keys in REDIRECT, IP and PORT in section [SCSAT04] of file winscard\_rules\_scsat04.txt. REDIRECT=1 enables the redirection, IP=192.168.1.90 specifies the redirection target device and PORT=4001 specifies the socket port where target device is listening. <br />
 
@@ -126,7 +127,7 @@ APDUPlay tool can be used to log information about transmitted APDU commands bet
     [SCSAT04]<br /> REDIRECT=1<br /> IP=192.168.1.90<br /> PORT=4001<br />
 
 ### Reorder list of detected smart card readers in system
-The APDUPlay tool can reorder the list of readers detected in system as given by API function SCardListReaders(). This feature is handy when dealing with application which can't handle more then one reader in system and connect always to first reader returned by SCardListReaders() call. <br /><br />
+The APDUPlay tool can reorder the list of readers detected in system as given by API function SCardListReaders(). This feature is handy when dealing with application which can't handle more then one reader in system and connect always to first reader returned by SCardListReaders() call. <br />
 
 **Usage:** set key READER\_ORDERED\_FIRST in file winscard\_rules.txt to the exact name of the reader you like to have ordered first. <br />
 
@@ -141,33 +142,38 @@ The APDUPlay tool can reorder the list of readers detected in system as given by
 3. Run your favorite software for regular expressions (e.g., PowerGREP) and apply following rules:
 
 SEARCH:
-received:(61.[0-9A-Z]\[0-9A-Z])#
-([a-zA-Z0-9: ()#
-]\*?)received:
+    received:(61.[0-9A-Z]\[0-9A-Z])#
+    ([a-zA-Z0-9: ()#
+    ]\*?)received:
 REPLACE:
-received:
+    received:
+
 SEARCH:
-(SCardTransmit.\*?#)
+    (SCardTransmit.\*?#)
 REPLACE:
+
 SEARCH:
-apduCounter:(.\*?)#
-transmitted:([0-9A-Z]\[0-9A-Z] [0-9A-Z]\[0-9A-Z] [0-9A-Z]\[0-9A-Z] [0-9A-Z]\[0-9A-Z]) (.\*?)#
-responseTime:(.\*?)#
-received:(.\*?)#
+    apduCounter:(.\*?)#
+    transmitted:([0-9A-Z]\[0-9A-Z] [0-9A-Z]\[0-9A-Z] [0-9A-Z]\[0-9A-Z] [0-9A-Z]\[0-9A-Z]) (.\*?)#
+    responseTime:(.\*?)#
+    received:(.\*?)#
 REPLACE:
-"\\2" -> "\\3" [label="[ac=\\1]"];
-"\\3" -> "\\5" [label="[ac=\\1, time=\\4]"];
+    "\\2" -> "\\3" [label="[ac=\\1]"];
+    "\\3" -> "\\5" [label="[ac=\\1, time=\\4]"];
+
 SEARCH:
-\\[begin\\]
+    \\[begin\\]
 REPLACE:
-digraph winscard \{
-	rankdir=LR;
-	size="6,6";
-	node [color=lightblue2, style=filled];
+    digraph winscard \{
+    	rankdir=LR;
+    	size="6,6";
+    	node [color=lightblue2, style=filled];
+
 SEARCH:
-\\[end\\]
+    \\[end\\]
 REPLACE:
-\}
+    \}
+
 4. Install Graphviz software package (free from <http://www.graphviz.org/Download.php>)
 5. Run GVEdit GUI application (originally 'dot') from Graphviz suite, browse for input file winscard.txt (modified version as described above), set output file (image name), set output file type (e.g., PNG). Increase resolution of resulting image (graph[resolution="1000"]). Run conversion using 'Do layout'.
 6. Study resulting image :). APDU header will be in ellipses in first column. APDUIN data will be in second column and whole APDUOUT response in third. Connections are labeled with apdu ordinary number, starting from 0. Some ordinary numbers may be missing, most notably due to discard of response data request apdu). Note, that if same APDU data are used multiple times, more than one connection will point to second column.
