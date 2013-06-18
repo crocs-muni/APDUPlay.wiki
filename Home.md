@@ -55,7 +55,7 @@ APDUPlay tool can be used to log information about transmitted APDU commands bet
 
 
  **Example:** LOG\_FUNCTIONS\_CALLS = 1. The following output will be produced:
-    #########################################
+
     Rules file found: some\_path\\winscard\_rules.txt
     SCardEstablishContext() called
     -> hContext:0xcd010000
@@ -82,7 +82,12 @@ APDUPlay tool can be used to log information about transmitted APDU commands bet
 * Insert additional commands into communication between reader and smart card
 * Insert additional delay to communication before currently transmitted packet is delivered
 * Do any of previous actions with pattern matching based also on multiple previous packets transmitted in past communication
-<br /><br />**Usage:** set key MODIFY\_APDU\_BY\_RULES= to enable/disable packet real-time modification. Create one or more [RULExxx] sections with description of modification(s).<br />[RULE1] ... unique name for the rule, starting with string RULE followed by unique number within this file
+<br /><br />
+
+**Usage:** set key MODIFY\_APDU\_BY\_RULES= to enable/disable packet real-time modification. Create one or more [RULExxx] sections with description of modification(s).<br />
+
+<code ini>
+[RULE1] ... unique name for the rule, starting with string RULE followed by unique number within this file
  MATCH= ... key starting with key MATCH followed by number, starting from 1 (can be more of them), MATCH1, MATCH2....
    Match pattern consists from following values, separated by symbol ';':
    value in= specifies match on input (in=1;) vs. response apdu (in=0;)
@@ -102,6 +107,9 @@ APDUPlay tool can be used to log information about transmitted APDU commands bet
  DELAY= key specifying delay in millisecond that will be introduced before the action is taken. Use for example when packet to smart card is dropped and replaced with forged response apdu,
    but application is monitoring expected computational time, therefore quick forget response would be detected.
  USAGE= if true (1), this rule will be used, if false (0) it will be skipped. Used as switch to quickly turn RULE on or off without inserting/removing rule description from the script file
+</code>
+
+
  **Example:**<br />
 [RULE4] # rule number 4
 MATCH1=in=1;t=0;cla=00;ins=a4;# match is on apdu from reader to smart card (in=1), actual apdu (t=0), cla == 0x00, ins == 0xa4 (any SELECT command)
