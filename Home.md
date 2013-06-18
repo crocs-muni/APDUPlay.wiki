@@ -139,4 +139,4 @@ The APDUPlay tool can reorder the list of readers detected in system as given by
 
 TBD
 
-**Please, report any bugs or suggestions to my mail (see footer of the page). Thank you!**
+**Please, report me any bugs or suggestions (use Issues please). Thank you!**
