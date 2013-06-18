@@ -1,10 +1,11 @@
-**Last update: 19.11.2012**
+**Last update: 18.6.2013**
+* _18\.6.2013 Source codes moved to GitHub_
 * _19\.11.2012 Added information about correct selection of winscard.dll on Windows 7 64-bit platform (must take c:\\Windows\\SysWOW64\\winscard.dll (32bit) not c:\\Windows\\winscard.dll (64bit))_
 * _24\.1.2012 Added missing status.h and globals.h to source files (thx Alessandro Rabbini)_
 
 **You may be also interested in:**
-* JavaCard algorithms testing tool
-* SHA-512bit and AES software reimplementation
+* JavaCard algorithms testing tool (https://github.com/petrs/AlgTest)
+* SHA-512bit and AES software reimplementation (http://www.fi.muni.cz/~xsvenda/jcalgs.html)
 
 ## PC/SC APDU inspection and manipulation tool (APDUPlay)
 The project _APDUPlay_ is based on [ApduView tool][9] which allows you to log communication realized via PC/SC interface (winscard.dll library). If you are interested only in log of transmitted data, you can readily use APDUView project (although APDYPlay project provides information about communication in more structured way more suitable for later post processing and add some additional information). 
