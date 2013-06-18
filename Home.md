@@ -26,52 +26,51 @@ APDUPlay tool can be used to log information about transmitted APDU commands bet
 <br /><br />**Usage:** Copy fake winscard.dll and original library (renamed to original.dll) into actual directory of application you are targeting. Set key LOG\_EXCHANGED\_APDU=1 in file winscard\_rules.txt to enable APDU logging. Resulting log will be written into winscard\_log.txt file.<br />
 **Usage:** Set key LOG\_FUNCTIONS\_CALLS=1 in file winscard\_rules.txt to enable PC/SC function calls logging. Resulting log will be written into winscard\_rules\_log.txt file. <br /><br />
 **Example:** LOG\_EXCHANGED\_APDU = 1. The following output will be produced for GnuPG gpg --card-edit command (edited for length):
-<code>
-[begin]
-SCardTransmit (handle 0xEA010000)#
-apduCounter:0#
-totalBytesINCounter:1#
-transmitted:00 a4 04 00 06 d2 76 00 01 24 01
-responseTime:15#
-SCardTransmit result:0x0#
-received:90 00
-SCardTransmit (handle 0xEA010000)#
-apduCounter:1#
-totalBytesINCounter:12#
-transmitted:00 ca 00 4f 00
-responseTime:16#
-SCardTransmit result:0x0#
-received:d2 76 00 01 24 01 01 01 ff ff 00 00 00 01 00 00 90 00
-SCardTransmit (handle 0xEA010000)#
-apduCounter:2#
-totalBytesINCounter:17#
-transmitted:00 ca 00 c4 00
-responseTime:15#
-SCardTransmit result:0x0#
-received:01 20 20 20 03 03 03 90 00
-[end]
-</code>
+  [begin]
+  SCardTransmit (handle 0xEA010000)#
+  apduCounter:0#
+  totalBytesINCounter:1#
+  transmitted:00 a4 04 00 06 d2 76 00 01 24 01
+  responseTime:15#
+  SCardTransmit result:0x0#
+  received:90 00
+  SCardTransmit (handle 0xEA010000)#
+  apduCounter:1#
+  totalBytesINCounter:12#
+  transmitted:00 ca 00 4f 00
+  responseTime:16#
+  SCardTransmit result:0x0#
+  received:d2 76 00 01 24 01 01 01 ff ff 00 00 00 01 00 00 90 00
+  SCardTransmit (handle 0xEA010000)#
+  apduCounter:2#
+  totalBytesINCounter:17#
+  transmitted:00 ca 00 c4 00
+  responseTime:15#
+  SCardTransmit result:0x0#
+  received:01 20 20 20 03 03 03 90 00
+  [end]
+
+
  **Example:** LOG\_FUNCTIONS\_CALLS = 1. The following output will be produced:
-#########################################
-Rules file found: some\_path\\winscard\_rules.txt
-<code>
-SCardEstablishContext() called
--> hContext:0xcd010000
-SCardListReadersA called
--> Found readers:
-SCardListReadersA called
--> Found readers: Gemplus USB Key Smart Card Reader 0, Schlumberger e-gate 0,
-SCardConnectA(hContext:0xcd010000,Gemplus USB Key Smart Card Reader 0,hCard:0xea010000) called
-SCardStatusA called
-SCardTransmit called
-responseTimeLibrary:15#
-...............................................
-SCardTransmit called
-responseTimeLibrary:16#
-...............................................
-...
-SCardReleaseContext(hContext:0xcd010000) called
-</code>
+  #########################################
+  Rules file found: some\_path\\winscard\_rules.txt
+  SCardEstablishContext() called
+  -> hContext:0xcd010000
+  SCardListReadersA called
+  -> Found readers:
+  SCardListReadersA called
+  -> Found readers: Gemplus USB Key Smart Card Reader 0, Schlumberger e-gate 0,
+  SCardConnectA(hContext:0xcd010000,Gemplus USB Key Smart Card Reader 0,hCard:0xea010000) called
+  SCardStatusA called
+  SCardTransmit called
+  responseTimeLibrary:15#
+  ...............................................
+  SCardTransmit called
+  responseTimeLibrary:16#
+  ...............................................
+
+  SCardReleaseContext(hContext:0xcd010000) called
+
 
 ### Manipulate communication in real time
  Modified library allows to selectively modifying data exchanged between card and reader based on predefined data pattern. Bytes in APDU header or data section may be changed, whole APDU can be blocked or replaced with completely new or additional communication can be inserted.<br /> Potential usage might be to test if application is robust against replay, selective forwarding or data modification attacks etc.<br /><br /> Following manipulations are currently supported:
