@@ -22,9 +22,6 @@ Note: The APDUPlay tool is available for download including source codes, yet do
 
 Download binaries here : [ APDUPlay\_bin.zip][10].<br />
 
-
-
-
 ### Log content and additional information about exchanged PC/SC communication
 APDUPlay tool can be used to log information about transmitted APDU commands between reader and smart card. Most applications in the system access the reader and smart card via PC/SC interface, which is realized by SCardxxx function in Windows API. These functions are available in winscard.dll library. The logging is based on an interception of PC/SC API calls by inserting fake winscard.dll library into system (usually into working directory of target application) and redirecting this call to original winscard.dll library. The original library should be renamed to original.dll a positioned in same directory as fake library is. Application will load fake winscard.dll which in turn load original.dll library. Having control over fake library, one can log, modify and otherwise control communication between smart card and reader.<br />**WARNING: all data including possible keys, PINs or other sensitive data will be logged to file!**
 
@@ -58,24 +55,24 @@ APDUPlay tool can be used to log information about transmitted APDU commands bet
 
 
  **Example:** LOG\_FUNCTIONS\_CALLS = 1. The following output will be produced:
-  #########################################
-  Rules file found: some\_path\\winscard\_rules.txt
-  SCardEstablishContext() called
-  -> hContext:0xcd010000
-  SCardListReadersA called
-  -> Found readers:
-  SCardListReadersA called
-  -> Found readers: Gemplus USB Key Smart Card Reader 0, Schlumberger e-gate 0,
-  SCardConnectA(hContext:0xcd010000,Gemplus USB Key Smart Card Reader 0,hCard:0xea010000) called
-  SCardStatusA called
-  SCardTransmit called
-  responseTimeLibrary:15#
-  ...............................................
-  SCardTransmit called
-  responseTimeLibrary:16#
-  ...............................................
-
-  SCardReleaseContext(hContext:0xcd010000) called
+    #########################################
+    Rules file found: some\_path\\winscard\_rules.txt
+    SCardEstablishContext() called
+    -> hContext:0xcd010000
+    SCardListReadersA called
+    -> Found readers:
+    SCardListReadersA called
+    -> Found readers: Gemplus USB Key Smart Card Reader 0, Schlumberger e-gate 0,
+    SCardConnectA(hContext:0xcd010000,Gemplus USB Key Smart Card Reader 0,hCard:0xea010000) called
+    SCardStatusA called
+    SCardTransmit called
+    responseTimeLibrary:15#
+    ...............................................
+    SCardTransmit called
+    responseTimeLibrary:16#
+    ...............................................
+      
+    SCardReleaseContext(hContext:0xcd010000) called
 
 
 ### Manipulate communication in real time
