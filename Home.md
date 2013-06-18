@@ -18,7 +18,7 @@ The APDUPlay project is providing following functionality:
 Note: The APDUPlay tool is available for download including source codes, yet documentation still lack a bit behind :(. Still, it was requested several times and I hope it will be useful. <br /><br />
 
 ### How to use it?
-**1\. Copy Winscard.dll from your system folder (see note below to select correct version) to folder with target application and rename it to original.dll**<br />**2\. Copy Winscard.dll from APDUPlay project to folder with target application (see download below)**<br />**3\. Run application and inspect resulting files winscard\_log.txt and winscard\_rules\_log.txt**<br />**4\. (Optional) Change configuration file winscard\_rules.txt to modify default behaviour (see below)**<br /><br /><br /> APDUPlay project provides winscard.dll library that is stub used instead of original winscard.dll provided by Microsoft. For correct usage, you need to find Microsoft's library and copy it to folder with application you are trying to control with APDUPlay. <br /> If you are using Windows XP or Windows 7 32bit, you can find it at c:\\Windows\\winscard.dll<br /> If you are using Windows 7 64bit, you can find it at c:\\Windows\\SysWOW64\\winscard.dll<br /> NOTE: If you will use (wrongly) 64bit version of library winscard.dll, it will fail with "The procedure entry point original.g\_rgSCardT1Pci could not be located in the dynamic link library WinSCard.dll." <br /><br /> Please send me any comments or found bugs to the mail written at the footer of this page. I take no responsibility for usage of this software.
+**1\. Copy Winscard.dll from your system folder (see note below to select correct version) to folder with target application and rename it to original.dll**<br />**2\. Copy Winscard.dll from APDUPlay project to folder with target application (see download below)**<br />**3\. Run application and inspect resulting files winscard\_log.txt and winscard\_rules\_log.txt**<br />**4\. (Optional) Change configuration file winscard\_rules.txt to modify default behaviour (see below)**<br /><br /><br /> APDUPlay project provides winscard.dll library that is stub used instead of original winscard.dll provided by Microsoft. For correct usage, you need to find Microsoft's library and copy it to folder with application you are trying to control with APDUPlay. <br /> If you are using Windows XP or Windows 7 32bit, you can find it at c:\\Windows\\winscard.dll<br /> If you are using Windows 7 64bit, you can find it at c:\\Windows\\SysWOW64\\winscard.dll<br /> NOTE: If you will use (wrongly) 64bit version of library winscard.dll, it will fail with "The procedure entry point original.g\_rgSCardT1Pci could not be located in the dynamic link library WinSCard.dll." <br /><br /> Please send me any comments or found bugs to the mail written at the footer of this page. 
 
 Download binaries here : [ APDUPlay\_bin.zip][10].<br />
 
@@ -31,29 +31,30 @@ APDUPlay tool can be used to log information about transmitted APDU commands bet
 <br /><br />**Usage:** Copy fake winscard.dll and original library (renamed to original.dll) into actual directory of application you are targeting. Set key LOG\_EXCHANGED\_APDU=1 in file winscard\_rules.txt to enable APDU logging. Resulting log will be written into winscard\_log.txt file.<br />
 **Usage:** Set key LOG\_FUNCTIONS\_CALLS=1 in file winscard\_rules.txt to enable PC/SC function calls logging. Resulting log will be written into winscard\_rules\_log.txt file. <br /><br />
 **Example:** LOG\_EXCHANGED\_APDU = 1. The following output will be produced for GnuPG gpg --card-edit command (edited for length):
-  [begin]
-  SCardTransmit (handle 0xEA010000)#
-  apduCounter:0#
-  totalBytesINCounter:1#
-  transmitted:00 a4 04 00 06 d2 76 00 01 24 01
-  responseTime:15#
-  SCardTransmit result:0x0#
-  received:90 00
-  SCardTransmit (handle 0xEA010000)#
-  apduCounter:1#
-  totalBytesINCounter:12#
-  transmitted:00 ca 00 4f 00
-  responseTime:16#
-  SCardTransmit result:0x0#
-  received:d2 76 00 01 24 01 01 01 ff ff 00 00 00 01 00 00 90 00
-  SCardTransmit (handle 0xEA010000)#
-  apduCounter:2#
-  totalBytesINCounter:17#
-  transmitted:00 ca 00 c4 00
-  responseTime:15#
-  SCardTransmit result:0x0#
-  received:01 20 20 20 03 03 03 90 00
-  [end]
+
+    [begin]
+    SCardTransmit (handle 0xEA010000)#
+    apduCounter:0#
+    totalBytesINCounter:1#
+    transmitted:00 a4 04 00 06 d2 76 00 01 24 01
+    responseTime:15#
+    SCardTransmit result:0x0#
+    received:90 00
+    SCardTransmit (handle 0xEA010000)#
+    apduCounter:1#
+    totalBytesINCounter:12#
+    transmitted:00 ca 00 4f 00
+    responseTime:16#
+    SCardTransmit result:0x0#
+    received:d2 76 00 01 24 01 01 01 ff ff 00 00 00 01 00 00 90 00
+    SCardTransmit (handle 0xEA010000)#
+    apduCounter:2#
+    totalBytesINCounter:17#
+    transmitted:00 ca 00 c4 00
+    responseTime:15#
+    SCardTransmit result:0x0#
+    received:01 20 20 20 03 03 03 90 00
+    [end]
 
 
  **Example:** LOG\_FUNCTIONS\_CALLS = 1. The following output will be produced:
