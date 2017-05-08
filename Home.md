@@ -1,6 +1,6 @@
 **Last update: 18.6.2013**
 * _18\.6.2013 Source codes moved to GitHub_
-* _19\.11.2012 Added information about correct selection of winscard.dll on Windows 7 64-bit platform (must take c:\\Windows\\SysWOW64\\winscard.dll (32bit) not c:\\Windows\\system32\\winscard.dll (64bit))_
+* _19\.11.2012 Added information about correct selection of winscard.dll on Windows 7 64-bit platform (must take c:\\Windows\\SysWOW64\\winscard.dll (32bit) not c:\\Windows\\System32\\winscard.dll (64bit))_
 * _24\.1.2012 Added missing status.h and globals.h to source files (thx Alessandro Rabbini)_
 
 **You may be also interested in:**
