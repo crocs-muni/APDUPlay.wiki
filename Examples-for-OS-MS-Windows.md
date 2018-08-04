@@ -1,4 +1,4 @@
-# Examples for MS Windows OS
+# Examples for OS MS Windows
 
 This page shows example configuration of APDUPlay for the different usage scenarios. 
 
