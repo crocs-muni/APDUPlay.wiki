@@ -1,20 +1,23 @@
 # APDUPlay's input and output files
-The APDUPlay creates no output files by default. When configured via winscard_rules.txt, the following files are created:
-1. **winscard_rules.txt **- input file. Contains the configuration for all APDUPlay functionality.
+The APDUPlay creates no output files by default and attempts to open one input file winscard_rules.txt. When configured via winscard_rules.txt, the following files are readed and/or created:
+1. **winscard_rules.txt** - input file. Contains the configuration for all APDUPlay functionality.
 2. **apduplay_debug.txt** - output file. Contains debugging information about the configuration used, exchanged APDUs and SCardXXX functions called.
-3. **winscard_log.txt **- output file(s). Contains exchanged logged APDU commands.
+3. **winscard_log.txt** - output file(s). Contains exchanged logged APDU commands.
 
-### winscard_rules.txt
-Contains the configuration for the APDUPlay functionality. 
-**Location:**  First searched in the current folder of a target application. If not found, searched in the folder specified by "APDUPLAY" environmental variable.
+### File: winscard_rules.txt
+**Purpose:** Contains the configuration for the APDUPlay functionality.
+ 
+**Location:** First searched in the current folder of a target application. If not found, searched in the folder specified by **APDUPLAY** environmental variable.
 
-### apduplay_debug.txt  
-Contains all debugging information about the configuration used, exchanged APDUs and SCardXXX functions called. The information from the new execution is always appended at the end of the apduplay_debug.txt file.
+### File: apduplay_debug.txt  
+**Purpose:** Contains all debugging information about the configuration used, exchanged APDUs and SCardXXX functions called. The information from the new execution is always appended at the end of the apduplay_debug.txt file.
+
 **Location:** By default, this file is stored at 'c:\Temp\apduplay_debug.txt'. 
 The location of apduplay_debug.txt can be changed by setting **APDUPLAY_DEBUG** environmental variable with full new path specifying new location of apduplay_debug.txt. 
 
-### winscard_log.txt 
-Contains exchanged and logged APDU commands. The new file (with appended date and time) is created when a target application loads the APDUPlay's winscard.dll. The date and file can be matched against the entry inside the apduplay_debug.txt file. 
+### File: winscard_log.txt 
+**Purpose:** Contains exchanged and logged APDU commands. The new file (with appended date and time) is created when a target application loads the APDUPlay's winscard.dll. The date and file can be matched against the entry inside the apduplay_debug.txt file. 
+
 **Location:** By default, this file is created in the current folder of a target application. The placement can be changed by key **LOG_BASE_PATH** loaded from winscard_rules.txt.
 
 
