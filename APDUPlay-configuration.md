@@ -1,8 +1,8 @@
 # APDUPlay's input and output files
 The APDUPlay creates no output files by default. When configured via winscard_rules.txt, the following files are created:
-1. winscard_rules.txt - input file. Contains the configuration for all APDUPlay functionality.
-2. apduplay_debug.txt - output file. Contains debugging information about the configuration used, exchanged APDUs and SCardXXX functions called.
-3. winscard_log.txt - output file. Contains exchanged logged APDU commands.
+1. **winscard_rules.txt **- input file. Contains the configuration for all APDUPlay functionality.
+2. **apduplay_debug.txt** - output file. Contains debugging information about the configuration used, exchanged APDUs and SCardXXX functions called.
+3. **winscard_log.txt **- output file(s). Contains exchanged logged APDU commands.
 
 ### winscard_rules.txt
 Contains the configuration for the APDUPlay functionality. 
