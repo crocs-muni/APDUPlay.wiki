@@ -51,9 +51,10 @@ REDIRECT = 1                                       <---- enable redirection to s
 IP = 127.0.0.1                                     <---- IP of socket proxy
 PORT = 4001                                        <---- port of socket proxy
 REMOTE_READER_PREFIX = reader_prefix               <---- if provided, communication with any smartcard inserted into smartcard reader _starting_ with reader_prefix is redirected to socket proxy 
+NEW_SOCKET_PER_COMMAND = 1                         <---- if provided and 1, then every command to remote proxy makes and closes a socket connection
 
 [RULE1]                                            <---- first modification rule 
-APDUIN = 1                                         <---- if 1, rule is checked and applied for teh input APDU (application to card), if 0 then on the response APDU (smartcard to application)
+APDUIN = 1                                         <---- if 1, rule is checked and applied for the input APDU (application to card), if 0 then on the response APDU (smartcard to application)
 MATCH1=in=1,cla=80,ins=ca,p1=9f,p2=17,data0=90 00  <---- apply rule when input APDU has CLA==0x80, INS==0xca ...
 MATCH2=...                                         <---- multiple matching patterns can be specified. If so, apply rule when input APDU has CLA==0x80, INS==0xca ...
 ACTION=in=1,cla=80,ins=cb,p1=9f,p2=17,data0=97 00  <---- if match, then change INS to 0xca and data[0] to 0x97 
